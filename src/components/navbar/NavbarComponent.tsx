@@ -12,6 +12,10 @@ export default function NavbarComponent() {
             name: "Contact"
         },
         {
+            path: "/products",
+            name: "Products"
+        },
+        {
             path: "/docs",
             name: "Docs"
         }
@@ -26,8 +30,8 @@ export default function NavbarComponent() {
             <ul className="hidden items-center justify-center gap-6 md:flex">
                 
                 {
-                    lists.map(item => (
-                        <li className="pt-1.5 font-dm text-sm font-medium text-slate-700">
+                    lists.map((item, index) => (
+                        <li key={index} className="pt-1.5 font-dm text-sm font-medium text-slate-700">
                             <Link to={item.path}>{item.name}</Link>
                         </li>
                     ))
@@ -43,7 +47,7 @@ export default function NavbarComponent() {
             </div>
             <div className="relative flex items-center justify-center md:hidden">
                 <button type="button">
-                    <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="1.5" stroke="currentColor" aria-hidden="true" className="h-6 w-auto text-slate-900"><path stroke-linecap="round" stroke-linejoin="round" d="M3.75 6.75h16.5M3.75 12h16.5m-16.5 5.25h16.5"></path></svg>
+                    <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" strokeWidth="1.5" stroke="currentColor" aria-hidden="true" className="h-6 w-auto text-slate-900"><path strokeLinecap="round" strokeLinejoin="round" d="M3.75 6.75h16.5M3.75 12h16.5m-16.5 5.25h16.5"></path></svg>
                 </button>
             </div>
         </nav>
